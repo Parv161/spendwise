@@ -1,211 +1,310 @@
-# SPENDWISE — Advanced Personal Finance & Expense Splitting Platform
+# SpendWise — Advanced Personal Finance & Expense Management
 
-> **Track money. Understand spending. Plan ahead. Split fairly. Save smarter.**
+<p align="center">
+  **Track money. Understand spending. Plan ahead. Split fairly. Save smarter.**
+</p>
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v3.4-38bdf8?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
-[![Vitest](https://img.shields.io/badge/Vitest-Passing-green?style=flat-square&logo=vitest)](https://vitest.dev/)
-[![Currency](https://img.shields.io/badge/Currency-INR%20(₹)-emerald?style=flat-square)](#)
-
----
-
-## 1. Product Overview
-
-**SpendWise** is a personal finance management, shared expense splitting, and financial intelligence platform designed for college students, young professionals, flatmates, and travel groups. 
-
-Unlike conventional expense trackers that merely record historical transactions, SpendWise bridges **personal cash-flow management** with **shared group split dynamics** and **transparent rule-based predictive intelligence**.
+<p align="center">
+  <a href="https://spendwise-one-gamma.vercel.app/">Live Application</a> ·
+  <a href="https://github.com/Parv161/spendwise">GitHub Repository</a> ·
+  <a href="https://www.linkedin.com/in/parv-vats-04879b389/">Developer LinkedIn</a>
+</p>
 
 ---
 
-## 2. Core Modules & Key Features
+## 1. Overview
 
-### 1. Overview & Financial Dashboard
-- **6 Authoritative KPI Cards**:
-  - **Total Income**: Realized inflow for the selected period.
-  - **Total Expenses**: Outflow recorded.
-  - **Net Cash Flow**: Inflow minus outflow surplus or deficit.
-  - **Available Liquid Balance**: Aggregated across all linked bank, UPI, and cash accounts.
-  - **Budget Utilization**: Utilization percentage with dynamic color-coded ceiling bars.
-  - **Savings Milestone Progress**: Aggregate completion across all active goals.
-- **Interactive Visualizations**:
-  - Recharts Cash Flow Bar Comparison (Income vs Expense vs Net Margin).
-  - Category Spending Donut Chart with percentage tooltips.
-  - End-of-month projected balance and run-rate gauge.
-- **Contextual Insight Generator**:
-  - Alerts for categories nearing (>80%) or exceeding limits.
-  - Detection of dining/food spending surges vs previous month.
-  - Upcoming scheduled bills within the next 7 days.
-  - Celebration of unlocked savings milestones (50%, 100%).
+**SpendWise** is a full-stack personal finance management and expense-splitting platform designed to help individuals and groups manage their finances more effectively.
 
-### 2. Transaction Management & Auditing
-- Full CRUD operations with instant reactive recalculation.
-- Advanced multi-criteria filtering:
-  - Search across descriptions and merchants.
-  - Type filter (`income`, `expense`).
-  - Category filter (12 standard Indian categories + custom categories).
-  - Sorting by date (newest/oldest) or amount (highest/lowest).
-- **CSV Data Portability**:
-  - One-click CSV Export with standard format.
-  - CSV Import with field mapping and **duplicate prevention** (using composite hash validation).
+Built with Next.js 15 and TypeScript, it combines personal expense tracking, budget planning, financial analytics, shared expense management, savings goals, and receipt scanning in a unified application.
 
-### 3. Budget Planner & 50/30/20 Allocation
-- Overall monthly spending ceiling + category-specific budgets.
-- Customizable alert thresholds (50%, 75%, 85%, 100%).
-- **50/30/20 Needs/Wants/Savings Allocation Planner**:
-  - Interactive sliders to customize target percentages.
-  - Side-by-side comparison between planned distribution and actual current-month spending.
+Unlike conventional expense trackers that focus primarily on recording transactions, SpendWise also provides tools for understanding financial behaviour, managing shared liabilities, and making informed financial decisions.
 
-### 4. Shared Expense Splitting & Debt Simplification
-- **Group Management**: Shared trips (e.g. *Goa Roadtrip 2026*), flatmates, or team outings.
-- **4 Splitting Methods**:
-  1. **Equal Split**: Remainder paise distributed deterministically (Zero Leakage).
-  2. **Exact Split**: Custom rupee amounts per participant verified against total.
-  3. **Percentage Split**: Custom percentages summing strictly to 100%.
-  4. **Weighted Custom Shares**: Ratio parts (e.g. 2 shares : 1 share).
-- **Deterministic Greedy Settlement Algorithm**:
-  - Simplifies multi-party debts into the minimum number of direct transfers (at most $N-1$ transactions).
-  - Preserves exact net balances without circular transfers.
-  - Time complexity: $\mathcal{O}(N \log N)$ where $N$ is group member count.
-- **Personal Expense Accounting Policy**:
-  - Avoids double-counting: the payer's personal cash outflow records the bill paid, while each member's allocated share represents personal consumption attribution. Settlements reconcile balances cleanly.
+The platform is designed for students, young professionals, roommates, and groups who want better control over their finances.
 
-### 5. Savings Goals & Gamified Challenges
-- Milestones with target amount, target date, priority, and progress percentage.
-- Suggested monthly contribution rate calculated from remaining duration.
-- Deposit and withdrawal ledger.
-- Gamified savings challenges (e.g. *14-Day Home Cook Sprint*, *₹10,000 Wealth Builder*, *Public Transit Streak*).
+## 2. Application Screenshots
 
-### 6. Cash Flow Calendar
-- Timeline agenda view and interactive month calendar grid.
-- **Strict Distinction**: Differentiates confirmed transactions from expected recurring commitments.
-- Projected running balance day-by-day.
+### Financial Dashboard
 
-### 7. What-If Simulator & AI Financial Assistant
-- **Interactive Simulator**:
-  - Test real-time changes to monthly income ($\pm ₹50,000$).
-  - Adjust lifestyle spending factor (0.5x to 1.5x).
-  - Add planned one-time capital purchases.
-  - Evaluates remaining liquid runway without modifying stored database records.
-- **AI Assistant**:
-  - Authorized, user-scoped conversational interface.
-  - Answers questions regarding budget utilization, category surges, and affordability.
-  - Transparent deterministic fallback mode with mathematical reasoning.
+The dashboard provides an overview of financial activity, including income, expenses, cash flow, budgets, and spending analytics.
 
-### 8. Financial Health Overview (0–100 Index)
-- Transparent 5-pillar weighting:
-  1. **Savings Rate** (25% weight)
-  2. **Budget Adherence** (25% weight)
-  3. **Emergency Fund Readiness** (20% weight)
-  4. **Fixed Recurring Burden** (15% weight)
-  5. **Spending Stability / MoM Trend** (15% weight)
-- Diagnostic audit explanations and educational disclaimers.
+![SpendWise Dashboard](docs/screenshots/dashboard.png)
 
-### 9. Receipt Scanner & OCR Auto-Extraction
-- Drag-and-drop receipt image upload (JPEG, PNG, WebP up to 5MB).
-- Heuristic regex parser extracts:
-  - Merchant / store name.
-  - Date in Indian formats (`DD/MM/YYYY` or `YYYY-MM-DD`).
-  - Total amount and GST/tax.
-  - Smart category suggestion based on merchant keyword mapping.
-- Editable confirmation screen before creating any transaction.
+### Transaction Management
+
+Manage income and expenses with transaction categorization, filtering, sorting, and financial record management.
+
+![SpendWise Transactions](docs/screenshots/transactions.png)
+
+### Budget Planner
+
+Plan monthly spending, configure category-specific budgets, and monitor budget utilization through visual indicators.
+
+![SpendWise Budget Planner](docs/screenshots/budget.png)
+
+### Group Expense Management
+
+Manage shared expenses, calculate individual balances, and simplify settlements between group members.
+
+![SpendWise Group Expenses](docs/screenshots/group-expenses.png)
 
 ---
 
-## 3. Technology Stack
+## 3. Core Features
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router, React Server & Client Components)
-- **Language**: [TypeScript](https://www.typescriptlang.org/) (Strict typing, no `any` shortcuts)
-- **Styling**: [Tailwind CSS v3.4](https://tailwindcss.com/) with dark-first fintech palette
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Charts**: [Recharts](https://recharts.org/) (Responsive containers, bar charts, donut pie charts)
-- **Database**: PostgreSQL / [Supabase](https://supabase.com/) schema with Row Level Security (RLS)
-- **Testing**: [Vitest](https://vitest.dev/) unit test runner
+### Financial Dashboard
+- Income, expenses, and net cash-flow overview.
+- Interactive financial visualizations.
+- Category-wise spending analysis.
+- Budget utilization indicators.
+- Savings milestone tracking.
+- Contextual financial insights.
+
+### Transaction Management
+- Create, edit, and delete transactions.
+- Categorize income and expenses.
+- Search and filter financial records.
+- Sort transactions by date and amount.
+- CSV import and export.
+- Duplicate transaction prevention during CSV imports.
+
+### Budget Planning
+- Monthly spending limits.
+- Category-specific budgets.
+- Customizable spending alert thresholds.
+- Interactive 50/30/20 budgeting planner.
+- Comparison of planned and actual expenditure.
+
+### Group Expense Splitting
+- Create and manage expense-sharing groups.
+- Support for equal, exact, percentage, and weighted splits.
+- Calculate individual participant balances.
+- Track settlements between members.
+- Greedy debt simplification algorithm.
+
+### Savings Goals & Challenges
+- Create savings goals with target amounts and dates.
+- Track deposits and withdrawals.
+- Calculate suggested monthly contributions.
+- Monitor savings milestones.
+- Participate in savings challenges.
+
+### Cash Flow Calendar
+- Calendar-based financial activity tracking.
+- View upcoming financial commitments.
+- Distinguish confirmed transactions from expected expenses.
+- Visualize projected daily balances.
+
+### Receipt Scanner
+- Upload receipt images.
+- Extract merchant, date, amount, and tax information.
+- Suggest transaction categories.
+- Review extracted information before creating transactions.
+
+### Financial Health Overview
+- Consolidated financial health score.
+- Savings-rate analysis.
+- Budget adherence evaluation.
+- Emergency-fund readiness indicators.
+- Spending stability analysis.
+
+### AI Financial Assistant
+- Ask questions about financial activity.
+- Get contextual budget and spending insights.
+- Receive explanations of financial trends.
+- Access deterministic fallback responses when AI assistance is unavailable.
 
 ---
 
-## 4. Architecture & Financial Data Integrity
+## 4. Technology Stack
 
-### Minor Unit Paise Representation
-To prevent floating-point rounding errors common in financial software (e.g. `0.1 + 0.2 = 0.30000000000000004`), SpendWise stores and computes all monetary values as integer minor units:
-$$\text{paise} = \text{round}(\text{rupees} \times 100)$$
-All split algorithms, settlements, and aggregate budgets operate exclusively on integers.
-
-### Greedy Settlement Algorithm Analysis
-- **Problem**: In a group of $N$ participants with multiple shared bills, members owe money to each other. We want to find the minimal set of transactions that completely settles all debts while preserving every member's net balance.
-- **Algorithm**:
-  1. Calculate net balance for each member: $\text{Net}_i = (\text{Paid}_i + \text{SettledPaid}_i) - (\text{Owed}_i + \text{SettledReceived}_i)$.
-  2. Filter members with $\text{Net} \neq 0$ into two lists: **Debtors** ($\text{Net} < 0$) and **Creditors** ($\text{Net} > 0$).
-  3. Sort Debtors in ascending order (most negative first) and Creditors in descending order (highest positive first).
-  4. In each step, pair the maximum debtor with the maximum creditor and transfer $\min(|\text{Debt}|, \text{Credit})$.
-  5. Update remaining balances and advance pointers.
-- **Guarantee**: Produces at most $N - 1$ transactions in $\mathcal{O}(N \log N)$ time complexity.
+| Layer | Technologies |
+|---|---|
+| Framework | Next.js 15 |
+| Programming Language | TypeScript |
+| UI Styling | Tailwind CSS 3.4 |
+| Database | PostgreSQL / Supabase |
+| Data Visualization | Recharts |
+| Icons | Lucide React |
+| Testing | Vitest |
+| Deployment | Vercel |
 
 ---
 
-## 5. Getting Started Locally
+## 5. Engineering & Algorithmic Highlights
+
+### 5.1 Greedy Debt Simplification Algorithm
+
+One of the core algorithmic components of SpendWise is its group debt settlement engine.
+
+When multiple people share expenses, several outstanding debts can arise between participants. The settlement engine calculates net balances and generates a simplified set of direct transfers.
+
+**Algorithm workflow:**
+
+1. Calculate the net balance of every participant.
+2. Separate participants into debtors and creditors.
+3. Sort debtors and creditors according to their outstanding balances.
+4. Match the largest outstanding debtor with the largest creditor.
+5. Transfer the minimum of the two outstanding amounts.
+6. Update balances and continue until all balances are settled.
+
+**Complexity Analysis:**
+
+- Sorting: O(N log N)
+- Settlement processing: O(N)
+- Overall time complexity: O(N log N)
+- Auxiliary space: O(N)
+
+The algorithm produces at most N - 1 settlement transactions while preserving the participants' net balances.
+
+### 5.2 Financial Precision
+
+Financial calculations use integer minor units (paise) instead of floating-point arithmetic.
+
+This helps avoid common precision errors in monetary calculations.
+
+For example:
+
+```typescript
+const paise = Math.round(rupees * 100);
+```
+
+Using integer-based monetary representation helps maintain accuracy in expense splitting, settlements, and budget calculations.
+
+### 5.3 Data Integrity
+
+SpendWise incorporates financial validation and consistency checks, including:
+
+- Validation of percentage-based expense allocations.
+- Verification of exact split totals.
+- Deterministic distribution of remainder paise.
+- Prevention of duplicate CSV imports.
+- Preservation of net balances during debt settlements.
+
+---
+
+## 6. Getting Started
 
 ### Prerequisites
-- Node.js `v20+` or `v26+`
-- npm `v10+` or `v11+`
 
-### Installation Commands
+- Node.js 20 or later.
+- npm 10 or later.
+- Git.
+
+### Clone the Repository
 
 ```bash
-# 1. Clone repository or navigate to workspace
-cd "Personal Budget Splitter"
+git clone https://github.com/Parv161/spendwise.git
+cd spendwise
+```
 
-# 2. Install dependencies
+### Install Dependencies
+
+```bash
 npm install
+```
 
-# 3. (Optional) Configure environment variables
+### Environment Configuration
+
+Create a local environment file:
+
+```bash
 cp .env.example .env.local
+```
 
-# 4. Start the development server
+Configure the required environment variables if you want to connect your own Supabase project.
+
+Never commit private credentials, service-role keys, or API secrets.
+
+### Start the Development Server
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your web browser.
+Open your browser:
+
+```text
+http://localhost:3000
+```
 
 ---
 
-## 6. Supabase Project & Database Setup
+## 7. Database Configuration
 
-SpendWise is pre-configured with a dual-engine architecture:
-- **Out of the box**: Operates on a persistent client-side state engine pre-seeded with realistic Indian financial demo data.
-- **Live Supabase Deployment**:
-  1. Create a project at [supabase.com](https://supabase.com).
-  2. Navigate to **SQL Editor** in your Supabase dashboard.
-  3. Paste the contents of `database/schema.sql` and run it. This creates all tables, foreign keys, indexes, and Row Level Security (RLS) policies.
-  4. Paste the contents of `database/seed.sql` to populate default categories and challenges.
-  5. In your `.env.local`, set:
-     ```env
-     NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-     NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
-     ```
+SpendWise supports a Supabase-backed database configuration.
+
+To configure your own database:
+
+1. Create a project on [Supabase](https://supabase.com/).
+2. Open the Supabase SQL Editor.
+3. Execute the SQL statements in `database/schema.sql`.
+4. Execute `database/seed.sql` to initialize the supported seed data.
+5. Configure the following variables in `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+The application also provides a demonstration-data experience for exploring its functionality.
 
 ---
 
-## 7. Running the Automated Tests
+## 8. Testing
 
-To execute the unit test suite verifying paise arithmetic, split allocations, greedy debt optimization, and forecasting:
+SpendWise uses Vitest for automated testing.
+
+Run the test suite:
 
 ```bash
 npm test
 ```
 
-### Verified Test Suite
-- `1. Currency & Paise Minor Unit Arithmetic`: Zero precision loss and Indian lakh/crore formatting.
-- `2. Group Expense Splitting & Paise Precision`: Equal splits with remainder paise distribution, percentage validation, and weighted shares.
-- `3. Group Balances & Settlement Optimizer`: Multi-payer calculations, net balance conservation ($\sum \text{Net} = 0$), and greedy settlement optimization.
-- `4. Forecasting & What-If Simulator Integrity`: Boundary handling and non-mutating scenario execution.
+The documented test areas include:
+
+- Currency and paise arithmetic.
+- Expense splitting and allocation.
+- Group balance calculations.
+- Greedy debt settlement.
+- Financial forecasting and simulation integrity.
 
 ---
 
-## 8. Demo Data Sandbox
+## 9. Future Development
 
-The application includes realistic fictional Indian financial records:
-- **User**: Parv Singh (Tech Intern / Freelance Developer)
-- **Accounts**: HDFC Salary Bank, ICICI Direct Mutual Funds, Google Pay UPI, Cash Wallet.
-- **Trip Group**: *Goa Roadtrip 2026* with Parv, Rahul, Aditi, and Vikram featuring multi-payer villa booking, car rental, and seafood dinner.
-- **1-Click Reset**: Click the **Reset Demo** button in the header or in Settings at any time to restore the full seed state.
+Potential areas for further development include:
+
+- More advanced financial forecasting.
+- Improved financial analytics.
+- Expanded automated test coverage.
+- Enhanced financial insights.
+- Additional financial planning capabilities.
+- Improved accessibility and user experience.
+
+---
+
+## 10. Live Application
+
+**Explore SpendWise:**
+
+https://spendwise-one-gamma.vercel.app/
+
+The application includes fictional demonstration financial records for exploring its functionality.
+
+---
+
+## 11. Author
+
+**Parv Vats**
+
+B.Tech Computer Science Student | Software Development | Open Source Contributor in Progress
+
+- GitHub: [@Parv161](https://github.com/Parv161)
+- LinkedIn: [Parv Vats](https://www.linkedin.com/in/parv-vats-04879b389/)
+
+---
+
+<p align="center">
+  **SpendWise — Making financial management smarter and simpler.**
+</p>
